@@ -3,6 +3,11 @@
 > A full-stack social media web application built with Node.js, Express, SQLite, and Google Gemini AI.
 
 ---
+## Website Preview
+
+[!Dashboard](social_media_plateform.png)
+
+---
 
 ## 📖 Overview
 
