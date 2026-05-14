@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse — Social</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Auth Screen -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="auth-container">
+      <div class="auth-brand">
+        <div class="brand-icon">⚡</div>
+        <h1>Pulse</h1>
+        <p>Connect. Share. Vibe.</p>
+      </div>
+      <div class="auth-tabs">
+        <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+        <button class="tab-btn" onclick="switchTab('register')">Join</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-form" class="auth-form">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" />
+        </div>
+        <button class="btn-primary" onclick="login()">Sign In →</button>
+        <div id="login-error" class="error-msg"></div>
+      </div>
+
+      <!-- Register Form -->
+      <div id="register-form" class="auth-form hidden">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" id="reg-username" placeholder="@yourname" />
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="reg-password" placeholder="••••••••" />
+        </div>
+        <button class="btn-primary" onclick="register()">Create Account →</button>
+        <div id="register-error" class="error-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" class="hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon-sm">⚡</span>
+        <span class="brand-name">Pulse</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" onclick="showPage('feed')" id="nav-feed">
+          <span class="nav-icon">🏠</span><span class="nav-label">Feed</span>
+        </button>
+        <button class="nav-item" onclick="showPage('explore')" id="nav-explore">
+          <span class="nav-icon">🔍</span><span class="nav-label">Explore</span>
+        </button>
+        <button class="nav-item" onclick="showMyProfile()" id="nav-profile">
+          <span class="nav-icon">👤</span><span class="nav-label">Profile</span>
+        </button>
+      </nav>
+      <div class="sidebar-user" id="sidebar-user">
+        <img class="sidebar-avatar" id="sidebar-avatar" src="" alt="" />
+        <div class="sidebar-info">
+          <div class="sidebar-username" id="sidebar-username"></div>
+          <button class="logout-btn" onclick="logout()">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Feed Page -->
+      <div id="page-feed" class="page">
+        <div class="page-header">
+          <h2>Your Feed</h2>
+        </div>
+        <!-- Compose Box -->
+        <div class="compose-box">
+          <img class="compose-avatar" id="compose-avatar" src="" alt="" />
+          <div class="compose-input-area">
+            <textarea id="post-content" placeholder="What's on your mind?" rows="2"></textarea>
+            <div class="compose-actions">
+              <button class="ai-btn" onclick="generateCaption()" title="Generate AI Caption">
+                ✨ AI Caption
+              </button>
+              <button class="btn-post" onclick="createPost()">Post</button>
+            </div>
+          </div>
+        </div>
+        <div id="feed-posts" class="posts-list"></div>
+      </div>
+
+      <!-- Explore Page -->
+      <div id="page-explore" class="page hidden">
+        <div class="page-header">
+          <h2>Explore</h2>
+          <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search users..." oninput="searchUsers()" />
+          </div>
+        </div>
+        <div id="search-results" class="user-results hidden"></div>
+        <div id="explore-posts" class="posts-list"></div>
+      </div>
+
+      <!-- Profile Page -->
+      <div id="page-profile" class="page hidden">
+        <div id="profile-content"></div>
+      </div>
+    </main>
+
+    <!-- Right Panel -->
+    <aside class="right-panel">
+      <div class="panel-title">Discover People</div>
+      <div id="suggested-users"></div>
+    </aside>
+  </div>
+
+  <!-- Comment Modal -->
+  <div id="comment-modal" class="modal-overlay hidden" onclick="closeModal(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Comments</h3>
+        <button class="modal-close" onclick="closeCommentModal()">✕</button>
+      </div>
+      <div id="comments-list" class="comments-list"></div>
+      <div class="comment-input-row">
+        <img class="comment-avatar" id="comment-user-avatar" src="" alt="" />
+        <input type="text" id="comment-input" placeholder="Add a comment..." onkeydown="if(event.key==='Enter') submitComment()" />
+        <button class="btn-comment-submit" onclick="submitComment()">→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Modal -->
+  <div id="ai-modal" class="modal-overlay hidden" onclick="closeAiModal(event)">
+    <div class="modal ai-modal">
+      <div class="modal-header">
+        <h3>✨ AI Caption Generator</h3>
+        <button class="modal-close" onclick="document.getElementById('ai-modal').classList.add('hidden')">✕</button>
+      </div>
+      <div class="field">
+        <label>What's your post about?</label>
+        <input type="text" id="ai-topic" placeholder="e.g. sunset hike, coffee morning, gym day..." />
+      </div>
+      <button class="btn-primary" onclick="fetchAiCaption()">Generate ✨</button>
+      <div id="ai-result" class="ai-result hidden">
+        <p id="ai-caption-text"></p>
+        <button class="btn-use-caption" onclick="useCaption()">Use This Caption</button>
+      </div>
+      <div id="ai-loading" class="ai-loading hidden">Generating magic... ✨</div>
+      <div id="ai-error" class="error-msg"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
